@@ -590,7 +590,7 @@
             <stop offset="0" stop-color="#ffe9a8"/><stop offset=".6" stop-color="#f6b90c"/><stop offset="1" stop-color="#e09a00"/>
           </linearGradient>
         </defs>
-        <path fill="url(#crescentGold)" fill-rule="evenodd" d="M62 8a57 57 0 1 0 0 114 57 57 0 1 0 0-114Zm26 14a46 46 0 1 0 0 92 46 46 0 1 0 0-92Z"/>
+        <path fill="url(#crescentGold)" d="M91.5 20A55 55 0 1 0 91.5 110A47.6 47.6 0 1 1 91.5 20Z"/>
         <path fill="#ffd968" d="M112 18l3.2 10.8L126 32l-10.8 3.2L112 46l-3.2-10.8L98 32l10.8-3.2Z"/>
         <path fill="#ffe9a8" d="M96 66l2 6.8L104.8 74.8 98 76.8 96 83.6l-2-6.8-6.8-2L94 73Z"/>
         <circle cx="122" cy="66" r="3.4" fill="#ffd968"/>
@@ -875,7 +875,7 @@
     <p lang="en">Special Care Nursery © <span id="copyrightYear">2027</span></p>
     <p class="visitor-count">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5ZM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
-      عدد الزائرين: <b id="visitorCountNum" dir="ltr">153</b>
+      عدد الزائرين: <b id="visitorCountNum" dir="ltr">0</b>
     </p>
   </div>
 </footer>
@@ -910,7 +910,7 @@
     var el = document.getElementById('visitorCountNum');
     if (!el || !window.fetch) return;
     var base = 'https://abacus.jasoncameron.dev/';
-    var key = 'special-care-nursery-xmb73r7eeiyxs/visits';
+    var key = 'special-care-nursery-xmb73r7eeiyxs/visits-2027';
 
     function request(url) {
       var options = { mode: 'cors', cache: 'no-store' };
