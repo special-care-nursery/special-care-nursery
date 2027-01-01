@@ -59,7 +59,7 @@
     border:1.5px solid rgba(255,255,255,.9);
     font-family:"Baloo Bhaijaan 2",sans-serif; font-weight:800;
     font-size:.82rem; line-height:1.2; padding:3px 13px; min-height:30px;
-    direction:rtl; white-space:nowrap; flex:none;
+    direction:rtl; white-space:nowrap; flex:none; order:-1;
     box-shadow:0 8px 18px -12px rgba(31,170,85,.75);
     transition:transform .15s ease, background .15s ease;
   }
@@ -81,7 +81,7 @@
     animation:tick 24s linear infinite;
   }
   .ticker:hover .ticker-track{animation-play-state:paused}
-  @keyframes tick{ to{transform:translateX(-50%)} }
+  @keyframes tick{ from{transform:translateX(-50%)} to{transform:translateX(0)} }
   .tick-unit{display:flex; align-items:center; gap:16px; padding-right:36px; flex:none}
   .tick-item{
     display:flex; align-items:center; gap:9px; white-space:nowrap;
@@ -204,7 +204,7 @@
   .point b{font-family:"Baloo Bhaijaan 2",sans-serif; font-size:1.08rem}
 
   /* registration info */
-  .register{padding:0; margin-top:-16px; margin-bottom:-18px}
+  .register{padding:0; margin-top:40px; margin-bottom:-18px}
   .register-box{
     max-width:760px; margin-inline:auto;
     background:linear-gradient(180deg,#f2f8ff 0%,#ffffff 100%);
@@ -274,7 +274,7 @@
   a.contact-card:hover{background:#ffe6a8}
   .contact-card .ic{width:54px; height:54px; border-radius:17px; display:grid; place-items:center; flex:none; color:#fff}
   .contact-card .ic svg{width:27px; height:27px}
-  .contact-card b{font-family:"Baloo Bhaijaan 2",sans-serif; font-size:1.2rem; display:block; line-height:1.35; color:var(--navy)}
+  .contact-card b{font-family:"Baloo Bhaijaan 2",sans-serif; font-size:1.2rem; display:block; line-height:1.35; color:var(--navy); margin-bottom:6px}
   .contact-card small{color:#3d4c66; font-size:.98rem; display:block; line-height:1.6}
   .contact-card .num{direction:ltr; unicode-bidi:embed; font-weight:700; color:var(--navy)}
   .ic-wa{background:#1faa55}.ic-fb{background:#1877f2}.ic-call{background:var(--coral)}.ic-pin{background:var(--sun); color:#5c3d00 !important}
@@ -294,6 +294,92 @@
   }
   .visitor-count svg{width:20px; height:20px; color:#c98a00; flex:none}
   .visitor-count b{font-family:"Baloo Bhaijaan 2",sans-serif; font-size:1.12rem; color:var(--coral); min-width:1.2em}
+
+
+  /* why / follow */
+  .why{padding:38px 0 6px}
+  .follow{padding:30px 0 6px}
+  .why .sec-head,.follow .sec-head,
+  .booking .sec-head{margin-bottom:24px}
+  .kicker-blue{color:var(--blue) !important; background:var(--sky) !important}
+  .kicker-mint{color:#0b7c6e !important; background:var(--mint-soft) !important}
+  .sec-head h2 .en-name{direction:ltr; unicode-bidi:embed; color:var(--coral)}
+  .why-grid{display:grid; gap:8px; grid-template-columns:repeat(4,minmax(0,1fr))}
+  .why-card{
+    background:var(--cs); border:1.5px solid color-mix(in srgb, var(--c) 35%, #ffffff);
+    border-radius:18px; padding:14px 5px 12px; text-align:center;
+  }
+  .why-card .ic{
+    width:42px; height:42px; margin:0 auto 8px; border-radius:50%;
+    display:grid; place-items:center; background:#ffffff; color:var(--c);
+    box-shadow:0 8px 18px -10px color-mix(in srgb, var(--c) 70%, transparent);
+  }
+  .why-card .ic svg{width:22px; height:22px}
+  .why-card b{
+    font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif; font-weight:800;
+    font-size:.82rem; line-height:1.45; color:var(--navy); display:block;
+  }
+  @media (min-width:700px){
+    .why-grid{gap:16px}
+    .why-card{border-radius:24px; padding:20px 14px 16px}
+    .why-card .ic{width:56px; height:56px; margin-bottom:10px}
+    .why-card .ic svg{width:29px; height:29px}
+    .why-card b{font-size:1.08rem; line-height:1.5}
+  }
+  .follow-panel{
+    max-width:860px; margin-inline:auto;
+    background:linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    border-radius:28px; padding:24px 20px;
+    box-shadow:0 20px 40px -22px rgba(23,58,125,.65);
+  }
+  .follow-grid{display:grid; gap:12px; grid-template-columns:1fr}
+  @media (min-width:640px){ .follow-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px} }
+  .follow-item{
+    display:flex; align-items:center; gap:12px;
+    background:rgba(255,255,255,.12); border:1.5px solid rgba(255,255,255,.25);
+    border-radius:18px; padding:13px 16px; color:#ffffff;
+    font-weight:800; font-size:1.05rem; line-height:1.55;
+  }
+  .follow-item .tick{
+    width:30px; height:30px; flex:none; border-radius:50%;
+    display:grid; place-items:center; background:#ffffff; color:var(--blue);
+  }
+  .follow-item .tick svg{width:17px; height:17px}
+  /* booking form */
+  .booking{padding:44px 0 8px}
+  .booking-box{
+    max-width:640px; margin-inline:auto;
+    background:linear-gradient(180deg,#f2fbf5 0%,#ffffff 100%);
+    border:1.5px solid #cdeeda; border-radius:26px;
+    padding:22px 20px 20px; box-shadow:0 16px 34px -24px rgba(31,170,85,.45);
+  }
+  .booking-form{display:grid; gap:14px}
+  .field{display:grid; gap:6px}
+  .field label{font-weight:800; color:var(--navy); font-size:1rem}
+  .field input{
+    width:100%; min-height:54px; border-radius:16px;
+    border:1.5px solid var(--line); background:#ffffff;
+    padding:10px 16px; font:inherit; font-size:1.05rem; color:var(--ink);
+  }
+  .field input:focus{outline:3px solid var(--mint-soft); border-color:var(--mint)}
+  .field input[dir="ltr"]{text-align:right}
+  .booking-submit{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    width:100%; min-height:58px; border:0; cursor:pointer; border-radius:18px;
+    background:#1faa55; color:#ffffff;
+    font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif; font-weight:800; font-size:1.15rem;
+    box-shadow:0 14px 28px -14px rgba(31,170,85,.8);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .booking-submit svg{width:24px; height:24px; flex:none}
+  .booking-submit:hover{background:#178a44}
+  .booking-submit:active{transform:scale(.98)}
+  .booking-error{
+    display:none; margin:0; text-align:center; font-weight:800; color:var(--coral);
+    background:var(--coral-soft); border-radius:14px; padding:9px 14px;
+  }
+  .booking-error.show{display:block}
+
 
   /* contact methods: fixed bar at the bottom of the screen */
   .actionbar{
@@ -325,9 +411,181 @@
     html{scroll-behavior:auto}
     .contact-card{transition:none}
   }
+
+  /* ---------- seasonal greeting (Ramadan / Eid al-Fitr / Eid al-Adha) ---------- */
+  .greeting-overlay{
+    position:fixed; inset:0; z-index:200;
+    display:grid; place-items:center; padding:20px;
+    background:rgba(10,26,58,.48);
+    backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+    opacity:0; transition:opacity .45s ease;
+  }
+  .greeting-overlay[hidden]{display:none}
+  .greeting-overlay.show{opacity:1}
+  .greeting-card{
+    position:relative; width:min(92vw,400px); text-align:center; overflow:hidden;
+    background:linear-gradient(165deg,#123064 0%,#0f2a5e 55%,#0a1f47 100%);
+    border:1.5px solid rgba(246,201,92,.55); border-radius:30px;
+    padding:26px 24px 30px; color:#ffffff;
+    box-shadow:0 30px 60px -20px rgba(6,18,44,.75), inset 0 0 60px rgba(30,111,217,.25);
+    transform:translateY(26px) scale(.92); opacity:0;
+    transition:transform .55s cubic-bezier(.2,1.35,.35,1), opacity .4s ease;
+  }
+  .greeting-overlay.show .greeting-card{transform:none; opacity:1}
+  .greeting-card::before{
+    content:""; position:absolute; inset:auto -30% -55% -30%; height:75%;
+    background:radial-gradient(ellipse at center, rgba(246,185,12,.28), transparent 65%);
+    pointer-events:none;
+  }
+  .g-close{
+    position:absolute; top:12px; inset-inline-end:12px; z-index:3;
+    width:38px; height:38px; border-radius:50%; cursor:pointer;
+    border:1.5px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.12); color:#ffffff;
+    display:grid; place-items:center; padding:0;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .g-close:hover{background:rgba(255,255,255,.24)}
+  .g-close:active{transform:scale(.94)}
+  .g-close svg{width:17px; height:17px}
+  .g-preview-badge{
+    display:none; position:absolute; top:16px; inset-inline-start:16px; z-index:3;
+    background:rgba(246,185,12,.2); color:#ffd968;
+    border:1px solid rgba(246,201,92,.6); border-radius:999px;
+    font-size:.8rem; font-weight:800; line-height:1.4; padding:2px 12px;
+  }
+  .greeting-overlay.is-preview .g-preview-badge{display:inline-block}
+  .g-stars{position:absolute; inset:0; pointer-events:none}
+  .g-stars i{
+    position:absolute; background:#ffd968; opacity:.85;
+    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    animation:g-twinkle 2.2s ease-in-out infinite;
+  }
+  @keyframes g-twinkle{0%,100%{opacity:.25; transform:scale(.75)}50%{opacity:1; transform:scale(1.15)}}
+  .g-emblem{position:relative; height:168px; display:grid; place-items:center; margin-bottom:6px}
+  .g-emblem::before{
+    content:""; position:absolute; width:190px; height:190px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,217,104,.4), rgba(255,217,104,0) 68%);
+    animation:g-glow 2.6s ease-in-out infinite;
+  }
+  @keyframes g-glow{0%,100%{opacity:.65; transform:scale(.94)}50%{opacity:1; transform:scale(1.05)}}
+  .g-emblem svg{position:relative; display:none; filter:drop-shadow(0 12px 22px rgba(0,0,0,.4))}
+  .greeting-overlay[data-occasion="ramadan"] .emblem-ramadan{display:block; height:168px; transform-origin:50% 0; animation:g-swing 3.4s ease-in-out infinite}
+  .greeting-overlay[data-occasion="fitr"] .emblem-fitr{display:block; height:140px; animation:g-float 3.2s ease-in-out infinite}
+  .greeting-overlay[data-occasion="adha"] .emblem-adha{display:block; height:140px; animation:g-float 3.2s ease-in-out infinite}
+  @keyframes g-swing{0%,100%{transform:rotate(3.5deg)}50%{transform:rotate(-3.5deg)}}
+  @keyframes g-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .g-from{
+    position:relative; display:inline-block;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
+    color:#d9ebff; font-weight:800; font-size:.9rem; line-height:1.5;
+    padding:3px 16px; border-radius:999px; margin-bottom:8px;
+  }
+  .g-title{
+    position:relative; font-size:clamp(2.3rem,10vw,3.1rem); font-weight:800; line-height:1.35;
+    color:#ffd968;
+    background:linear-gradient(180deg,#ffe9a8 0%,#f6c95c 55%,#e09a00 100%);
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .g-sub{position:relative; margin:6px 0 0; color:rgba(255,255,255,.92); font-size:1.05rem; font-weight:700; line-height:1.8}
+  .g-progress{
+    position:absolute; inset-inline:0; bottom:0; height:5px;
+    background:rgba(255,255,255,.14); overflow:hidden;
+  }
+  .g-progress i{display:block; height:100%; width:100%; background:linear-gradient(90deg,#f6b90c,#ffd968); transform-origin:right}
+  .greeting-overlay.show:not(.is-preview) .g-progress i{animation:g-bar 5s linear forwards}
+  .greeting-overlay.is-preview .g-progress{display:none}
+  @keyframes g-bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  @media (prefers-reduced-motion: reduce){
+    .greeting-card{transition:opacity .3s ease; transform:none}
+    .g-stars i,.g-emblem::before,
+    .greeting-overlay[data-occasion] .g-emblem svg{animation:none}
+  }
 </style>
 </head>
 <body>
+
+<!-- seasonal greeting: shown only in Ramadan and on Eid al-Fitr / Eid al-Adha days -->
+<div class="greeting-overlay" id="seasonGreeting" role="dialog" aria-modal="true" aria-label="تهنئة موسمية" hidden>
+  <div class="greeting-card">
+    <button class="g-close" id="greetingClose" type="button" aria-label="إغلاق التهنئة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <span class="g-preview-badge">معاينة</span>
+    <div class="g-stars" aria-hidden="true">
+      <i style="width:15px;height:15px;top:34px;right:44px"></i>
+      <i style="width:10px;height:10px;top:78px;right:22px;animation-delay:.7s"></i>
+      <i style="width:12px;height:12px;top:52px;left:34px;animation-delay:1.1s"></i>
+      <i style="width:9px;height:9px;top:118px;left:20px;animation-delay:.4s"></i>
+      <i style="width:11px;height:11px;top:128px;right:30px;animation-delay:1.5s"></i>
+      <i style="width:8px;height:8px;top:20px;left:96px;animation-delay:.9s"></i>
+      <i style="width:8px;height:8px;top:24px;right:104px;animation-delay:1.8s"></i>
+    </div>
+    <div class="g-emblem" aria-hidden="true">
+      <!-- Ramadan lantern -->
+      <svg class="emblem-ramadan" viewBox="0 0 120 172" role="img" aria-label="فانوس رمضان">
+        <defs>
+          <linearGradient id="lanternGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#f6b90c"/><stop offset="1" stop-color="#c98a00"/>
+          </linearGradient>
+          <radialGradient id="lanternGlass" cx=".5" cy=".45" r=".75">
+            <stop offset="0" stop-color="#fff8dc"/><stop offset=".55" stop-color="#ffe27a"/><stop offset="1" stop-color="#f5a623"/>
+          </radialGradient>
+        </defs>
+        <line x1="60" y1="0" x2="60" y2="12" stroke="#f6c95c" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/>
+        <circle cx="60" cy="19" r="6.5" fill="none" stroke="url(#lanternGold)" stroke-width="3.5"/>
+        <path d="M60 25c2 4 2 6 0 9-2-3-2-5 0-9Z" fill="url(#lanternGold)"/>
+        <path d="M34 52c3-11 14-18 26-18s23 7 26 18l3 6H31Z" fill="url(#lanternGold)"/>
+        <rect x="38" y="58" width="44" height="7" rx="3" fill="#c98a00"/>
+        <path d="M41 65h38l8 44c-8 6-17 9-27 9s-19-3-27-9Z" fill="url(#lanternGlass)"/>
+        <ellipse cx="60" cy="90" rx="8.5" ry="15" fill="#fffbe8"/>
+        <ellipse cx="60" cy="95" rx="4" ry="8" fill="#ffb703"/>
+        <path d="M49 65c-3 15-3 30 0 48M71 65c3 15 3 30 0 48M60 65v53" fill="none" stroke="#b97e00" stroke-width="2.4"/>
+        <path d="M35 84c16 6 34 6 50 0" fill="none" stroke="#b97e00" stroke-width="2.2"/>
+        <path d="M32 109h56l-7 13H39Z" fill="url(#lanternGold)"/>
+        <rect x="52" y="122" width="16" height="6" rx="3" fill="#c98a00"/>
+        <circle cx="60" cy="135" r="5.5" fill="url(#lanternGold)"/>
+        <path d="M52 141l-3 16M60 142v18M68 141l3 16" stroke="#f6c95c" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="49" cy="160" r="3" fill="#ffd968"/><circle cx="60" cy="163" r="3" fill="#ffd968"/><circle cx="71" cy="160" r="3" fill="#ffd968"/>
+      </svg>
+      <!-- Eid al-Fitr crescent -->
+      <svg class="emblem-fitr" viewBox="0 0 140 130" role="img" aria-label="هلال العيد">
+        <defs>
+          <linearGradient id="crescentGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffe9a8"/><stop offset=".6" stop-color="#f6b90c"/><stop offset="1" stop-color="#e09a00"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#crescentGold)" fill-rule="evenodd" d="M62 8a57 57 0 1 0 0 114 57 57 0 1 0 0-114Zm26 14a46 46 0 1 0 0 92 46 46 0 1 0 0-92Z"/>
+        <path fill="#ffd968" d="M112 18l3.2 10.8L126 32l-10.8 3.2L112 46l-3.2-10.8L98 32l10.8-3.2Z"/>
+        <path fill="#ffe9a8" d="M96 66l2 6.8L104.8 74.8 98 76.8 96 83.6l-2-6.8-6.8-2L94 73Z"/>
+        <circle cx="122" cy="66" r="3.4" fill="#ffd968"/>
+        <circle cx="104" cy="102" r="2.6" fill="#ffe9a8"/>
+      </svg>
+      <!-- Eid al-Adha Kaaba -->
+      <svg class="emblem-adha" viewBox="0 0 150 132" role="img" aria-label="الكعبة المشرفة">
+        <defs>
+          <linearGradient id="kaabaGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#e09a00"/>
+          </linearGradient>
+        </defs>
+        <path fill="#ffd968" d="M128 8l2.4 8.1 8.1 2.4-8.1 2.4L128 29l-2.4-8.1-8.1-2.4 8.1-2.4Z"/>
+        <path fill="#ffe9a8" d="M16 22l1.8 6 6 1.8-6 1.8L16 37.6l-1.8-6-6-1.8 6-1.8Z"/>
+        <polygon points="75,26 126,52 75,78 24,52" fill="#33333d"/>
+        <polygon points="24,52 75,78 75,124 24,98" fill="#17171d"/>
+        <polygon points="75,78 126,52 126,98 75,124" fill="#23232b"/>
+        <polygon points="24,66 75,92 75,103 24,77" fill="url(#kaabaGold)"/>
+        <polygon points="75,92 126,66 126,77 75,103" fill="url(#kaabaGold)"/>
+        <polygon points="97,88 110,81.5 110,108 97,114.5" fill="url(#kaabaGold)"/>
+        <line x1="103.5" y1="84.8" x2="103.5" y2="111.2" stroke="#b97e00" stroke-width="1.8"/>
+      </svg>
+    </div>
+    <span class="g-from">حضانة سبشيال كير تتمنى لكم</span>
+    <h2 class="g-title" id="greetingTitle">رمضان كريم</h2>
+    <p class="g-sub" id="greetingSub"></p>
+    <div class="g-progress" aria-hidden="true"><i></i></div>
+  </div>
+</div>
 
 <div class="ticker" id="offers" role="region" aria-label="عروض التسجيل: سجّل من هنا وخد خصم 10%، وخصم الأخوات 20% على الطفل التاني">
   <div class="ticker-viewport">
@@ -438,6 +696,64 @@
     </div>
   </section>
 
+  <!-- ======= why special care ======= -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">مميزاتنا</span>
+        <h2>لماذا تختار <span class="en-name" lang="en">Special Care</span>؟</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card" style="--c:#e63946; --cs:#ffdfe3">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg></span>
+          <b>رعاية واهتمام بكل طفل</b>
+        </div>
+        <div class="why-card" style="--c:#1473d6; --cs:#d9ebff">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.6c2.3.2 3.9 1.7 4.3 4.4"/></svg></span>
+          <b>مراعاة الفروق الفردية</b>
+        </div>
+        <div class="why-card" style="--c:#c98a00; --cs:#ffedbe">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6"/><path d="M12 3.8 16.4 11H7.6Z"/></svg></span>
+          <b>التعلم باللعب والتجربة</b>
+        </div>
+        <div class="why-card" style="--c:#0b7c6e; --cs:#c9f0e8">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 5.8v5.4c0 4.4-2.9 7.6-7 9.6-4.1-2-7-5.2-7-9.6V5.8Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span>
+          <b>بيئة آمنة ومريحة</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= follow-up & evaluation ======= -->
+  <section class="follow" id="follow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker kicker-blue">متابعتنا</span>
+        <h2>المتابعة والتقييم</h2>
+      </div>
+      <div class="follow-panel">
+        <div class="follow-grid">
+          <div class="follow-item">
+            <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+            متابعة مستمرة لمستوى الطفل
+          </div>
+          <div class="follow-item">
+            <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+            تقييم دوري في المواد
+          </div>
+          <div class="follow-item">
+            <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+            متابعة حفظ القرآن
+          </div>
+          <div class="follow-item">
+            <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+            متابعة تطور المهارات والسلوك
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ======= registration ======= -->
   <section class="register" id="register" aria-label="معلومات التسجيل">
     <div class="wrap">
@@ -471,6 +787,36 @@
     </div>
   </section>
 
+  <!-- ======= booking form ======= -->
+  <section class="booking" id="booking">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>نموذج التسجيل</h2>
+      </div>
+      <div class="booking-box">
+        <form class="booking-form" id="bookingForm" novalidate>
+          <div class="field">
+            <label for="childName">اسم الطفل</label>
+            <input id="childName" name="childName" type="text" autocomplete="off" placeholder="اكتبي اسم الطفل" required />
+          </div>
+          <div class="field">
+            <label for="childAge">السن</label>
+            <input id="childAge" name="childAge" type="text" inputmode="decimal" autocomplete="off" placeholder="مثال: 4 سنوات" required />
+          </div>
+          <div class="field">
+            <label for="parentPhone">رقم ولي الأمر</label>
+            <input id="parentPhone" name="parentPhone" type="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" required />
+          </div>
+          <p class="booking-error" id="bookingError" role="alert">من فضلك املي اسم الطفل والسن ورقم ولي الأمر الأول.</p>
+          <button class="booking-submit" type="submit">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.46 6.6 2.03 12.05 2.03c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.88 9.87Zm8.4-18.3A11.82 11.82 0 0 0 12.05.01C5.5.01.16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.49-8.41Z"/></svg>
+            ابعت على واتساب
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- ======= contact ======= -->
   <section class="contact" id="contact">
     <div class="wrap contact-in">
@@ -481,7 +827,7 @@
       <div class="contact-grid">
         <div class="contact-card">
           <span class="ic ic-pin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span>
-          <span><b>العنوان</b><small>شارع سعد زغلول - أمام موقف ونا<br />بجوار صيدلية د. وجيه - الواسطى - بني سويف</small></span>
+          <span><b>العنوان&nbsp;</b><small>شارع سعد زغلول - أمام موقف ونا<br />بجوار صيدلية د. وجيه - الواسطى - بني سويف</small></span>
         </div>
       </div>
     </div>
@@ -492,13 +838,14 @@
 <footer>
   <div class="wrap">
     <p class="tagline"><span style="color:#E63946">رعاية</span> • <span style="color:#2563EB">ترفيه</span> • <span style="color:#F4B400">تعليم</span> <svg viewBox="0 0 24 24" fill="#E63946" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></p>
-    <p lang="en">Special Care Nursery © 2026</p>
+    <p lang="en">Special Care Nursery © <span id="copyrightYear">2027</span></p>
     <p class="visitor-count">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5ZM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
-      عدد الزائرين: <b id="visitorCountNum" dir="ltr">…</b>
+      عدد الزائرين: <b id="visitorCountNum" dir="ltr">153</b>
     </p>
   </div>
 </footer>
+
 
 <nav class="actionbar" aria-label="وسائل التواصل">
   <a class="ab-call" href="tel:+201124947100">
@@ -516,22 +863,96 @@
 </nav>
 
 <script>
+  /* copyright year: always show the current year, updating each year */
+  (function () {
+    var el = document.getElementById('copyrightYear');
+    if (el) el.textContent = new Date().getFullYear();
+  })();
+
+  /* visitor counter: show the real count, retrying if the first try fails.
+     The number already in the page is the last verified count, so the
+     counter never sits on dots or a dash while it loads. */
   (function () {
     var el = document.getElementById('visitorCountNum');
     if (!el || !window.fetch) return;
-    fetch('https://abacus.jasoncameron.dev/hit/special-care-nursery-xmb73r7eeiyxs/visits')
-      .then(function (r) {
-        if (!r.ok) throw new Error('counter');
-        return r.json();
-      })
-      .then(function (data) {
-        if (data && typeof data.value === 'number') {
-          el.textContent = data.value.toLocaleString('en-US');
-        } else {
-          el.textContent = '—';
-        }
-      })
-      .catch(function () { el.textContent = '—'; });
+    var base = 'https://abacus.jasoncameron.dev/';
+    var key = 'special-care-nursery-xmb73r7eeiyxs/visits';
+
+    function request(url) {
+      var options = { mode: 'cors', cache: 'no-store' };
+      var timer = null;
+      if (window.AbortController) {
+        var controller = new AbortController();
+        options.signal = controller.signal;
+        timer = setTimeout(function () { controller.abort(); }, 8000);
+      }
+      return fetch(url, options)
+        .then(function (r) {
+          if (timer) clearTimeout(timer);
+          if (!r.ok) throw new Error('counter');
+          return r.json();
+        })
+        .then(function (data) {
+          if (!data || typeof data.value !== 'number') throw new Error('counter');
+          return data.value;
+        })
+        .catch(function (err) {
+          if (timer) clearTimeout(timer);
+          throw err;
+        });
+    }
+
+    function show(value) {
+      el.textContent = value.toLocaleString('en-US');
+    }
+
+    request(base + 'hit/' + key)
+      .then(show)
+      .catch(function () {
+        var tries = 0;
+        (function again() {
+          tries += 1;
+          request(base + 'get/' + key)
+            .then(show)
+            .catch(function () {
+              if (tries < 4) setTimeout(again, 1500);
+            });
+        })();
+      });
+  })();
+
+  /* booking form: send the child's details to the nursery's WhatsApp */
+  (function () {
+    var form = document.getElementById('bookingForm');
+    if (!form) return;
+    var error = document.getElementById('bookingError');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('childName').value.trim();
+      var age = document.getElementById('childAge').value.trim();
+      var phone = document.getElementById('parentPhone').value.trim();
+
+      if (!name || !age || !phone) {
+        if (error) error.classList.add('show');
+        var firstEmpty = !name ? 'childName' : (!age ? 'childAge' : 'parentPhone');
+        document.getElementById(firstEmpty).focus();
+        return;
+      }
+      if (error) error.classList.remove('show');
+
+      var message =
+        'السلام عليكم 🌸 أنا بتواصل معاكم من صفحة حضانة سبشيال كير، وعاوز أسجّل طفلي.\n' +
+        'اسم الطفل: ' + name + '\n' +
+        'السن: ' + age + '\n' +
+        'رقم ولي الأمر: ' + phone + '\n' +
+        'ممكن أعرف تفاصيل التسجيل؟';
+      window.open(
+        'https://wa.me/201124947100?text=' + encodeURIComponent(message),
+        '_blank',
+        'noopener'
+      );
+    });
   })();
 
   /* hero gallery: auto-play + swipe/drag */
@@ -620,6 +1041,82 @@
 
     paint();
     start();
+  })();
+
+  /* seasonal greeting: Ramadan (all month), Eid al-Fitr (1-3 Shawwal),
+     Eid al-Adha (10-13 Dhu al-Hijjah). Shows on entry, hides after 5s.
+     Preview links (?greeting=ramadan / fitr / adha) force a greeting and
+     keep it open until closed, so it can be checked any time of year. */
+  (function () {
+    var overlay = document.getElementById('seasonGreeting');
+    if (!overlay) return;
+
+    var GREETINGS = {
+      ramadan: { title: 'رمضان كريم', sub: 'أعاده الله عليكم بالخير واليُمن والبركات، وكل عام وأنتم بخير' },
+      fitr: { title: 'عيد فطر سعيد', sub: 'كل عام وأنتم بخير، أعاده الله عليكم بالفرح والسرور' },
+      adha: { title: 'عيد أضحى مبارك', sub: 'كل عام وأنتم بخير، تقبّل الله منا ومنكم صالح الأعمال' }
+    };
+
+    function previewOccasion() {
+      var m = (window.location.search + ' ' + window.location.hash)
+        .toLowerCase().match(/greeting=(ramadan|fitr|adha)/);
+      return m ? m[1] : null;
+    }
+
+    function occasionToday() {
+      try {
+        var parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+          day: 'numeric', month: 'numeric'
+        }).formatToParts(new Date());
+        var day = 0, month = 0;
+        parts.forEach(function (p) {
+          if (p.type === 'day') day = parseInt(p.value, 10);
+          if (p.type === 'month') month = parseInt(p.value, 10);
+        });
+        if (month === 9) return 'ramadan';
+        if (month === 10 && day >= 1 && day <= 3) return 'fitr';
+        if (month === 12 && day >= 10 && day <= 13) return 'adha';
+      } catch (e) { /* no Hijri calendar support: no greeting */ }
+      return null;
+    }
+
+    var preview = previewOccasion();
+    var occasion = preview || occasionToday();
+    if (!occasion) { overlay.parentNode.removeChild(overlay); return; }
+
+    document.getElementById('greetingTitle').textContent = GREETINGS[occasion].title;
+    document.getElementById('greetingSub').textContent = GREETINGS[occasion].sub;
+    overlay.setAttribute('data-occasion', occasion);
+    overlay.setAttribute('aria-label', GREETINGS[occasion].title);
+    if (preview) overlay.classList.add('is-preview');
+
+    var hideTimer = null, closed = false;
+    function close() {
+      if (closed) return;
+      closed = true;
+      if (hideTimer) clearTimeout(hideTimer);
+      overlay.classList.remove('show');
+      setTimeout(function () {
+        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      }, 500);
+    }
+
+    document.getElementById('greetingClose').addEventListener('click', close);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+
+    overlay.hidden = false;
+    /* next frame, so the entrance transition runs */
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        overlay.classList.add('show');
+        if (!preview) hideTimer = setTimeout(close, 5000);
+      });
+    });
   })();
 </script>
 
